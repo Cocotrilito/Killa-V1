@@ -1,0 +1,17 @@
+# Local History and KiCad Backups
+.history/
+**/*-backups/
+
+# Temporal KiCad Files
+~*.lck
+*.kicad_prl
+
+# Windows Files
+Thumbs.db
+Desktop.ini
+
+# Forgot to remove bambu update exe
+*.exe
+
+# Laser zip that didnt work
+/CAD/Models used in project/STEPMODELS/Nueva carpeta/laser.zip
