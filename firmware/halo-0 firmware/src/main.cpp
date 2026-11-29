@@ -1,5 +1,6 @@
 #include <Arduino.h>
 
+// Led Status Pin
 const int led_pin = 25;
 
 // Driver 1 pins
@@ -21,24 +22,18 @@ const int D2_BIN2 = 11;
 // Shared driver stby
 const int STBY = 12;
 
-
 // lost control
 unsigned long lastOrder = 0;
 unsigned long interval = 1000;
 bool isActive = false;
 
-
 // Memory is full
 bool memoryFull = false;
 
-
-
 // State of motors
 enum class State { Stopped, CW, CCW};
-State currentState = State::Stopped;
-State pendingState = State::Stopped;
 
-
+// State of groupped motors
 State leftState = State::Stopped;
 State rightState = State::Stopped;
 State leftPendingState = State::Stopped;
@@ -47,24 +42,17 @@ State rightPendingState = State::Stopped;
 
 
 
-// Transition
-bool transitionActive = false;
-
-unsigned long transitionStart = 0;
-unsigned long timer = 200;
-
-
+// Transition for motor groups
 bool leftTransitionActive = false;
 bool rightTransitionActive = false;
-
 unsigned long leftTransitionStart = 0;
 unsigned long rightTransitionStart = 0;
-
+unsigned long timer = 200;
 
 arduino::UART KillaUART(20, 21);
 String memory = "";
 
-
+// initial pins and digital write
 void setup() {
   pinMode(STBY, OUTPUT);
   digitalWrite(STBY, LOW);
@@ -97,12 +85,12 @@ void setup() {
   digitalWrite(D2_PWMA, HIGH);
   digitalWrite(D2_PWMB, HIGH);
 }
-
+// Stop motors
 void stopMotors() {
     Serial.println("stop solicitated");
     isActive = false;
-    transitionActive = false;
-    pendingState = State::Stopped;
+
+
 
     leftTransitionActive = false;
     rightTransitionActive = false;
@@ -125,13 +113,12 @@ void stopMotors() {
 
     digitalWrite(STBY, HIGH);    
     
-    currentState = State::Stopped;
     leftState = State::Stopped;
     rightState = State::Stopped;
 
 
 }
-
+// Individual CW and CCW
 void CW(int pwmValue, int in1Pin, int in2Pin, int PWM) {
 
     digitalWrite(in1Pin, HIGH);
@@ -139,18 +126,16 @@ void CW(int pwmValue, int in1Pin, int in2Pin, int PWM) {
     analogWrite(PWM, pwmValue);
     digitalWrite(STBY, HIGH);
 
-    currentState = State::CW;
 }
-
 void CCW(int pwmValue, int in1Pin, int in2Pin, int PWM) {
     digitalWrite(in1Pin, LOW);
     digitalWrite(in2Pin, HIGH);
     analogWrite(PWM, pwmValue);
     digitalWrite(STBY, HIGH);
 
-    currentState = State::CCW;
-}
 
+}
+// Grouped motors
 void leftCW(int pwmValue) {
     CW(pwmValue, D1_AIN1, D1_AIN2, D1_PWMA);
     CW(pwmValue, D1_BIN1, D1_BIN2, D1_PWMB);
@@ -161,7 +146,6 @@ void leftCCW(int pwmValue){
     CCW(pwmValue, D1_BIN1, D1_BIN2, D1_PWMB);
     leftState = State::CCW;
 }
-
 void rightCW(int pwmValue) {
     CW(pwmValue, D2_AIN1, D2_AIN2, D2_PWMA);
     CW(pwmValue, D2_BIN1, D2_BIN2, D2_PWMB);
@@ -172,8 +156,6 @@ void rightCCW(int pwmValue) {
     CCW(pwmValue, D2_BIN1, D2_BIN2, D2_PWMB);
     rightState = State::CCW;
 }
-
-
 void stopLeft() {
     leftPendingState = State::Stopped;
     leftTransitionActive = false;
@@ -188,7 +170,6 @@ void stopLeft() {
 
     leftState = State::Stopped;
 }
-
 void stopRight() {
     rightPendingState = State::Stopped;
     rightTransitionActive = false;
@@ -207,7 +188,6 @@ void stopRight() {
 }
 
 void loop() {
-
     unsigned long currentOrderTime = millis();
     if (currentOrderTime - lastOrder >= interval && (isActive || leftTransitionActive || rightTransitionActive)  == true) {
         stopMotors();
@@ -225,6 +205,7 @@ void loop() {
             isActive = true;
         }
     }
+    
     if (currentOrderTime - rightTransitionStart >= timer && rightTransitionActive == true) {
         rightTransitionActive = false;
         if (rightPendingState == State::CW) {
@@ -253,8 +234,71 @@ void loop() {
 
                 }
                 
+                // CW CCW, right and left turns
+                if (memory == "CCW" || memory == "LEFT") {
+                    if (leftTransitionActive == true) {
+                        leftPendingState = State::CCW;
+                        lastOrder = currentOrderTime;
+                    }
+                    else if (leftState == State::CW) {
+                        Serial.println("AL OTRO LADO!!!");
+                        stopLeft();
+                        leftPendingState = State::CCW;
+                        leftTransitionStart = currentOrderTime;
+                        leftTransitionActive = true;
+                        lastOrder = currentOrderTime;
+                    }
+                    else {
+                        Serial.println("CCW TURNNNN");
+                        leftCCW(128);
+                        lastOrder = currentOrderTime;
+                        isActive = true;    
+                    }                      
+                }
+
+                if (memory == "CW" || memory == "LEFT") {    
+                    if (rightTransitionActive == true) {
+                        rightPendingState = State::CW;
+                        lastOrder = currentOrderTime;
+                    }
+                    else if (rightState == State::CCW) {
+                        Serial.println("AL OTRO LADO!!!");
+                        stopRight();
+                        rightPendingState = State::CW;
+                        rightTransitionStart = currentOrderTime;
+                        rightTransitionActive = true;
+                        lastOrder = currentOrderTime;
+                    }
+                    else {
+                        Serial.println("CW TUUUUUURN");
+                        rightCW(128);
+                        lastOrder = currentOrderTime;
+                        isActive = true;
+                    }
+                }
+
+                if (memory == "CCW" || memory == "RIGHT") {
+                    if (rightTransitionActive == true) {
+                        rightPendingState = State::CCW;
+                        lastOrder = currentOrderTime;
+                    }
+                    else if (rightState == State::CW) {
+                        Serial.println("AL OTRO LADO!!!");
+                        stopRight();
+                        rightPendingState = State::CCW;
+                        rightTransitionStart = currentOrderTime;
+                        rightTransitionActive = true;
+                        lastOrder = currentOrderTime;
+                    }
+                    else {
+                        Serial.println("CCW TURNNNN");
+                        rightCCW(128);
+                        lastOrder = currentOrderTime;
+                        isActive = true;    
+                    }
+                }
                 
-                if (memory == "CW") {
+                if (memory == "CW" || memory == "RIGHT") {
                     if (leftTransitionActive == true) {
                         leftPendingState = State::CW;
                         lastOrder = currentOrderTime;
@@ -273,64 +317,8 @@ void loop() {
                         lastOrder = currentOrderTime;
                         isActive = true;
                     }
-                    if (rightTransitionActive == true) {
-                        rightPendingState = State::CW;
-                        lastOrder = currentOrderTime;
-                    }
-                    else if (rightState == State::CCW) {
-                        Serial.println("AL OTRO LADO!!!");
-                        stopLeft();
-                        rightPendingState = State::CW;
-                        rightTransitionStart = currentOrderTime;
-                        rightTransitionActive = true;
-                        lastOrder = currentOrderTime;
-                    }
-                    else {
-                        Serial.println("CW TUUUUUURN");
-                        rightCW(128);
-                        lastOrder = currentOrderTime;
-                        isActive = true;
-                    }
-                }
-
-                if (memory == "CCW") {
-                    if (leftTransitionActive == true) {
-                        leftPendingState = State::CCW;
-                        lastOrder = currentOrderTime;
-                    }
-                    else if (leftState == State::CW) {
-                        Serial.println("AL OTRO LADO!!!");
-                        stopRight();
-                        leftPendingState = State::CCW;
-                        leftTransitionStart = currentOrderTime;
-                        leftTransitionActive = true;
-                        lastOrder = currentOrderTime;
-                    }
-                    else {
-                        Serial.println("CCW TURNNNN");
-                        leftCCW(128);
-                        lastOrder = currentOrderTime;
-                        isActive = true;    
-                    }
-                    if (rightTransitionActive == true) {
-                        rightPendingState = State::CCW;
-                        lastOrder = currentOrderTime;
-                    }
-                    else if (rightState == State::CW) {
-                        Serial.println("AL OTRO LADO!!!");
-                        stopRight();
-                        rightPendingState = State::CCW;
-                        rightTransitionStart = currentOrderTime;
-                        rightTransitionActive = true;
-                        lastOrder = currentOrderTime;
-                    }
-                    else {
-                        Serial.println("CCW TURNNNN");
-                        rightCCW(128);
-                        lastOrder = currentOrderTime;
-                        isActive = true;    
-                    }                      
-                }
+                }   
+                
             }
             memory = "";
             memoryFull = false;
