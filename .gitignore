@@ -15,3 +15,6 @@ Desktop.ini
 
 # Laser zip that didnt work
 /CAD/Models used in project/STEPMODELS/Nueva carpeta/laser.zip
+
+# .pio folder
+**/.pio/
