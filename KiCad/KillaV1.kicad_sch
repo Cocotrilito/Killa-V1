@@ -14792,7 +14792,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "../../../Users/cocot/Downloads/slides spanish/journey/HALO-0.kicad_sch"
+		(property "Sheetfile" "HALO-0.kicad_sch"
 			(at 16.51 196.1646 0)
 			(hide yes)
 			(show_name no)
@@ -14839,7 +14839,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Sheetfile" "../../../Users/cocot/OneDrive/Desktop/STASIS/Chimborazo Stratos-1/KiCad/Chimborazo Stratos-1/Chimborazo Stratos-1.kicad_sch"
+		(property "Sheetfile" "Chimborazo Stratos-1.kicad_sch"
 			(at 31.75 196.1646 0)
 			(hide yes)
 			(show_name no)
