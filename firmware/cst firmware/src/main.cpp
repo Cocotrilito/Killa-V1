@@ -54,7 +54,7 @@ void loop() {
             memoryFull = false;
         }
         else {
-            if (memory.length() >= 30) {
+            if (memory.length() >= 64) {
                 memoryFull = true;
             } else {
                 memory += (received);

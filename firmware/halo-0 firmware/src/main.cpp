@@ -19,15 +19,24 @@ const int D2_AIN2 = 9;
 const int D2_BIN1 = 10;
 const int D2_BIN2 = 11;
 
+// Encoder Pins
+const int ENC_FL = 13;
+const int ENC_BL = 14;
+const int ENC_FR = 15;
+const int ENC_BR = 16;
+
 // Shared driver stby
 const int STBY = 12;
+
 
 // lost control
 unsigned long lastOrder = 0;
 unsigned long interval = 1000;
 bool isActive = false;
 
-// Memory is full
+
+// Memory
+String memory = "";
 bool memoryFull = false;
 
 // State of motors
@@ -40,8 +49,6 @@ State leftPendingState = State::Stopped;
 State rightPendingState = State::Stopped;
 
 
-
-
 // Transition for motor groups
 bool leftTransitionActive = false;
 bool rightTransitionActive = false;
@@ -49,8 +56,30 @@ unsigned long leftTransitionStart = 0;
 unsigned long rightTransitionStart = 0;
 unsigned long timer = 200;
 
+
+// UART
 arduino::UART KillaUART(20, 21);
-String memory = "";
+
+
+// Encoder pulse counter
+volatile unsigned long pulsesFL = 0;
+volatile unsigned long pulsesBL = 0;
+volatile unsigned long pulsesFR = 0;
+volatile unsigned long pulsesBR = 0;
+
+
+void countFL() {
+    pulsesFL++;
+}
+void countBL() {
+    pulsesBL++;
+}
+void countFR() {
+    pulsesFR++;
+}
+void countBR() {
+    pulsesBR++;
+}
 
 // initial pins and digital write
 void setup() {
@@ -72,6 +101,10 @@ void setup() {
   pinMode(D2_AIN2, OUTPUT);
   pinMode(D2_BIN1, OUTPUT);
   pinMode(D2_BIN2, OUTPUT);
+  pinMode(ENC_FL, INPUT);
+  pinMode(ENC_BL, INPUT);
+  pinMode(ENC_FR, INPUT);
+  pinMode(ENC_BR, INPUT);
   digitalWrite(D1_AIN1, LOW);
   digitalWrite(D1_AIN2, LOW);
   digitalWrite(D1_BIN1, LOW);
@@ -84,7 +117,13 @@ void setup() {
   digitalWrite(D1_PWMB, HIGH);
   digitalWrite(D2_PWMA, HIGH);
   digitalWrite(D2_PWMB, HIGH);
+
+  attachInterrupt(digitalPinToInterrupt(ENC_FL), countFL, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENC_BL), countBL, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENC_FR), countFR, RISING);
+  attachInterrupt(digitalPinToInterrupt(ENC_BL), countBR, RISING);
 }
+
 // Stop motors
 void stopMotors() {
     Serial.println("stop solicitated");
@@ -187,6 +226,24 @@ void stopRight() {
 
 }
 
+
+// Encoder count send
+void sendEncoders() {
+    noInterrupts();
+    unsigned long fl = pulsesFL;
+    unsigned long bl = pulsesBL;
+    unsigned long fr = pulsesFR;
+    unsigned long br = pulsesBR;
+    interrupts();
+    KillaUART.print("ENC");
+    KillaUART.print(fl);
+    KillaUART.print(",");
+    KillaUART.print(bl);
+    KillaUART.print(",");
+    KillaUART.print(fr);
+    KillaUART.print(",");
+    KillaUART.println(br);
+}
 void loop() {
     unsigned long currentOrderTime = millis();
     if (currentOrderTime - lastOrder >= interval && (isActive || leftTransitionActive || rightTransitionActive)  == true) {
@@ -225,10 +282,15 @@ void loop() {
         else if (received == '\n') {
 
             if (memoryFull == false) {
-                if (memory =="PING") {
+                if (memory == "PING") {
                     Serial.println("PING DETECTED");
                     KillaUART.println("PONG");
                 }
+
+                if (memory == "ENC") {
+                    sendEncoders();
+                }
+
                 if (memory == "STOP") {
                     stopMotors();
 
