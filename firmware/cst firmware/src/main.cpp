@@ -1,6 +1,6 @@
 #include <Arduino.h>
 
-bool memoryFull = false;
+
 
 
 unsigned long lastPing = 0;
@@ -8,8 +8,14 @@ const unsigned long PingInterval = 1000;
 
 
 HardwareSerial KillaUART(1);
-String memory = "";
 
+// Memory
+String memory = "";
+bool memoryFull = false;
+
+// Commands
+String command = "";
+bool commandFull = false;
 
 
 
@@ -52,6 +58,28 @@ void loop() {
                 memoryFull = true;
             } else {
                 memory += (received);
+            }
+        }
+    }
+
+    if (Serial.available() > 0) {
+        char received = Serial.read();
+        if (received == '\r') {
+            return;
+        }
+        else if (received == '\n') {
+            if (commandFull == false) {
+                KillaUART.println(command);
+            }
+
+            command = "";
+            commandFull = false;
+        }
+        else { 
+            if (command.length() >= 30) {
+                commandFull = true;
+            } else {
+                command += (received);
             }
         }
     }
