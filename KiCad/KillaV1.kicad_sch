@@ -3227,7 +3227,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 168.91) (xy 29.21 168.91)
+			(xy 26.67 173.99) (xy 29.21 173.99)
 		)
 		(stroke
 			(width 0)
@@ -3384,6 +3384,16 @@
 			(type default)
 		)
 		(uuid "1abfe0ae-c66b-4068-b0a5-0fdd87a78ca4")
+	)
+	(wire
+		(pts
+			(xy 26.67 171.45) (xy 29.21 171.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bde5a94-419c-4f17-b92b-dcea62b22d69")
 	)
 	(wire
 		(pts
@@ -3777,7 +3787,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 171.45) (xy 29.21 171.45)
+			(xy 26.67 176.53) (xy 29.21 176.53)
 		)
 		(stroke
 			(width 0)
@@ -4027,7 +4037,7 @@
 	)
 	(wire
 		(pts
-			(xy 26.67 173.99) (xy 29.21 173.99)
+			(xy 26.67 179.07) (xy 29.21 179.07)
 		)
 		(stroke
 			(width 0)
@@ -4364,6 +4374,16 @@
 			(type default)
 		)
 		(uuid "92f2afb1-c4b4-498c-9b83-894b811cc46f")
+	)
+	(wire
+		(pts
+			(xy 26.67 168.91) (xy 29.21 168.91)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "937696e2-945f-413c-8915-ec8f0c01ea22")
 	)
 	(wire
 		(pts
@@ -5558,6 +5578,30 @@
 			)
 		)
 	)
+	(global_label "SDA"
+		(shape input)
+		(at 29.21 168.91 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "1f100b72-bd0f-48e1-91c6-81b94b8be7db")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 35.7633 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "GPIO21"
 		(shape bidirectional)
 		(at 60.96 99.06 0)
@@ -5608,7 +5652,7 @@
 	)
 	(global_label "GPIO22"
 		(shape bidirectional)
-		(at 26.67 173.99 180)
+		(at 26.67 179.07 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5618,7 +5662,7 @@
 		)
 		(uuid "2417873d-6f79-49ca-9d2d-988d3e67cfa3")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 15.6792 173.99 0)
+			(at 15.6792 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5728,7 +5772,7 @@
 	)
 	(global_label "GPIO20"
 		(shape bidirectional)
-		(at 26.67 168.91 180)
+		(at 26.67 173.99 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -5738,7 +5782,7 @@
 		)
 		(uuid "2e054218-bbea-426c-9273-bfbcd11dae90")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 16.8887 168.91 0)
+			(at 16.8887 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6160,7 +6204,7 @@
 	)
 	(global_label "GPIO21"
 		(shape bidirectional)
-		(at 26.67 171.45 180)
+		(at 26.67 176.53 180)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -6170,7 +6214,7 @@
 		)
 		(uuid "4c3a7e12-7ea0-437f-95c3-56b8db642ef1")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 16.8887 171.45 0)
+			(at 16.8887 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6566,6 +6610,30 @@
 			)
 		)
 	)
+	(global_label "GPIO18"
+		(shape bidirectional)
+		(at 26.67 168.91 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6a63cb28-ddeb-4ed4-aee8-787024343550")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 16.8887 168.91 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "D2_PWMA"
 		(shape input)
 		(at 138.43 54.61 0)
@@ -6782,6 +6850,30 @@
 			)
 		)
 	)
+	(global_label "SCL"
+		(shape input)
+		(at 29.21 171.45 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "7a8bf4ae-c5c2-434f-9ed1-2930f556b3a4")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 35.7028 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
 	(global_label "D1_PWMA"
 		(shape input)
 		(at 138.43 21.59 0)
@@ -6803,6 +6895,30 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
+			)
+		)
+	)
+	(global_label "GPIO19"
+		(shape bidirectional)
+		(at 26.67 171.45 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "802f53af-76d0-4cb5-bfc2-179666a27ea5")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 16.8887 171.45 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
 			)
 		)
 	)
@@ -7384,7 +7500,7 @@
 	)
 	(global_label "SERVO_PWM"
 		(shape bidirectional)
-		(at 29.21 173.99 0)
+		(at 29.21 179.07 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7394,7 +7510,7 @@
 		)
 		(uuid "ba9c6434-9e6b-4405-ab2e-19ba02e5a6d0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 44.4945 173.99 0)
+			(at 44.4945 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7504,7 +7620,7 @@
 	)
 	(global_label "KILLA_UART_RX"
 		(shape input)
-		(at 29.21 171.45 0)
+		(at 29.21 176.53 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -7514,7 +7630,7 @@
 		)
 		(uuid "c26ce5c4-7205-48c5-81d6-f6ce8270fb18")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 46.2862 171.45 0)
+			(at 46.2862 176.53 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8128,7 +8244,7 @@
 	)
 	(global_label "KILLA_UART_TX"
 		(shape input)
-		(at 29.21 168.91 0)
+		(at 29.21 173.99 0)
 		(fields_autoplaced yes)
 		(effects
 			(font
@@ -8138,7 +8254,7 @@
 		)
 		(uuid "f63163d1-6daa-4fa0-980a-9c18e7e95a39")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 45.9838 168.91 0)
+			(at 45.9838 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
