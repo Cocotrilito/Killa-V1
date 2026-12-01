@@ -9,7 +9,7 @@ Drivers,Controller of motors and encoder ,2,$12,https://www.grupoelectros
 VL53L0X module,Front Distance Sensor,1,$11.49,https://megatronica.cc/producto/gy-906-vl53l0x-sensor-de-rango-laser/
 SG90 servo,DumpBed elevator,1,0 (owned),https://megatronica.cc/producto/servo-motor-sg90-tower-pro-180-grados-9g/
 1N5822 diode,prevents power circuit current to flow the other side,1,$0.30,https://megatronica.cc/producto/diodo-schottky-1n5822-40v-3a/
-XT60 connector,Batt connector,1,$1.75,https://megatronica.cc/producto/conector-xt90-macho-90a-2-pines-para-baterias-lipo-rc-drones-robots-alta-corriente-copia/
+XT60 connector,Batt connector,1,$1.25,https://megatronica.cc/producto/conector-xt60-macho/
 Perfboard,To make connections easier and simpler,1,$0.95,https://megatronica.cc/producto/baquelita-fibra-de-vidrio-perforada-5x7cm-calidad/
 100 kΩ resistor,Batt divider,1,"$0,06",https://megatronica.cc/producto/resistencias-de-carbon-1-4w/
 47 kΩ resistor,Batt divider,1,"$0,06",https://megatronica.cc/producto/resistencias-de-carbon-1-4w/
