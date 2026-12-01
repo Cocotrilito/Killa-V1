@@ -1,0 +1,25 @@
+Name,Purpose,Qty,TOTAL Cost (USD),Link
+Halo-0,MainMicrocontroller,1,0 (owned),https://github.com/Cocotrilito/HALO-0
+CST-1,SecondMicrocontroller WIFI,1,0 (owned),https://github.com/Cocotrilito/Chimborazo-Stratos-1.git
+TT motor and Encoder sensor,Motor for wheels and wheel encoder for PWM,4,$22,https://megatronica.cc/producto/motor-reductor-dc-amarillo-con-encoder-y-sensor/
+LM259,StepDown Regulator SmallerComponents,1,$2.50,https://megatronica.cc/producto/lm2596-modulo-regulador-step-down/
+LiPo,Main Power,1,$16.99,https://megatronica.cc/producto/bateria-lipo-turnigy-1000mah-2s-7-4v-40c-con-xt60/
+XL4005,StepDown Regulator for motors,1,$4,https://megatronica.cc/producto/modulo-regulador-step-down-5a-xl4005/
+Drivers,Controller of motors and encoder ,2,$12,https://www.grupoelectros
+VL53L0X module,Front Distance Sensor,1,$11.49,https://megatronica.cc/producto/gy-906-vl53l0x-sensor-de-rango-laser/
+SG90 servo,DumpBed elevator,1,0 (owned),https://megatronica.cc/producto/servo-motor-sg90-tower-pro-180-grados-9g/
+1N5822 diode,prevents power circuit current to flow the other side,1,$0.30,https://megatronica.cc/producto/diodo-schottky-1n5822-40v-3a/
+XT60 connector,Batt connector,1,$1.75,https://megatronica.cc/producto/conector-xt90-macho-90a-2-pines-para-baterias-lipo-rc-drones-robots-alta-corriente-copia/
+Perfboard,To make connections easier and simpler,1,$0.95,https://megatronica.cc/producto/baquelita-fibra-de-vidrio-perforada-5x7cm-calidad/
+100 kΩ resistor,Batt divider,1,"$0,06",https://megatronica.cc/producto/resistencias-de-carbon-1-4w/
+47 kΩ resistor,Batt divider,1,"$0,06",https://megatronica.cc/producto/resistencias-de-carbon-1-4w/
+10 kΩ resistor,Motor Driver standby pull down,1,$0.06,https://megatronica.cc/producto/resistencias-de-carbon-1-4w/
+100 nF capacitor,Filtering and decouping capacitors,4,"$0,40",https://megatronica.cc/producto/capacitor-ceramico-01-uf-100nf-104/
+100 µF ≥16 V capacitor,Motor Power filtering,2,$0.16,https://megatronica.cc/producto/condensador-electrolitico-100uf-25v/
+470 µF ≥16 V capacitor,Aux Power Filtering,1,$0.20,https://megatronica.cc/producto/condensador-electrolitico-470uf-16v/
+40 jumpers pack ,Conects everything,1,$2.50,https://megatronica.cc/producto/kit-40-cables-jumper-hembra-hembra-30cm/
+HeaderPins,Connects the jumpers :D,1,$0.50,https://megatronica.cc/producto/header-regleta-simple-macho-40-pines-espadines/
+F header pins,Connects the jumpers :D,1,$0.50,https://megatronica.cc/producto/header-regleta-simple-hembra-40-pines-espadines/
+Fuse 5a 250v ,Protects the battery from peaks,1,$0.15,https://megatronica.cc/producto/fusible-de-vidrio-pequeno-5a-250v-20mm/
+Fuse Case,Is the case where the fuse goes,1,$0.50,https://megatronica.cc/producto/porta-fusible-para-placa-de-20mm/
+SPST swtich,On and of whe whole power system,1,$0.75,https://megatronica.cc/producto/switch-balancin-negro-3-pines-2-posiciones-redondo/
